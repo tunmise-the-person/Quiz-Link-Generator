@@ -155,6 +155,13 @@ app.get('/api/results/:id', async (req, res, next) => {
   }
 });
 
+app.get('/api/health', (req, res) => {
+  res.json({
+    ok: true,
+    jsonbinKeyConfigured: Boolean(JSONBIN_API_KEY)
+  });
+});
+
 app.put('/api/results/:id', async (req, res, next) => {
   try {
     await updateBin(req.params.id, req.body || { attempts: [] });
