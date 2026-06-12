@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: quizforge-backend
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: JSONBIN_API_KEY
+        sync: false
+      - key: CORS_ORIGIN
+        value: "*"
