@@ -22,6 +22,12 @@ app.use((req, res, next) => {
 
 app.use(express.static(__dirname));
 
+app.use(cors({
+  origin: '*', 
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
+
 function requireJsonbinKey() {
   if (!JSONBIN_API_KEY) {
     const err = new Error('Server is missing JSONBIN_API_KEY.');
